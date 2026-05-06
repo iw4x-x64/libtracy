@@ -1,0 +1,222 @@
+intf_libs = # Interface dependencies.
+impl_libs = # Implementation dependencies.
+sys_libs  = # System libraries.
+
+# Public headers.
+#
+pub = [dir_path] ../include/
+
+include $pub
+
+pub_hdrs = $($pub/ pub_hdrs)
+
+lib{tracy}: $pub/{$pub_hdrs}
+
+# Private headers and sources as well as dependencies.
+#
+lib{tracy}: cxx{TracyClient} $impl_libs $intf_libs
+
+# Build options.
+#
+out_pfx_inc = [dir_path] $out_root/include/
+src_pfx_inc = [dir_path] $src_root/include/
+out_pfx_src = [dir_path] $out_root/src/
+src_pfx_src = [dir_path] $src_root/src/
+
+cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
+                "-I$out_pfx_inc" "-I$src_pfx_inc"
+
+if $config.libtracy.enable
+{
+  cxx.poptions += -DTRACY_ENABLE
+  lib{tracy}: cxx.export.poptions += -DTRACY_ENABLE
+}
+
+if $config.libtracy.on_demand
+{
+  cxx.poptions += -DTRACY_ON_DEMAND
+  lib{tracy}: cxx.export.poptions += -DTRACY_ON_DEMAND
+}
+
+if $config.libtracy.callstack
+{
+  cxx.poptions += -DTRACY_CALLSTACK
+  lib{tracy}: cxx.export.poptions += -DTRACY_CALLSTACK
+}
+
+if $config.libtracy.no_callstack
+{
+  cxx.poptions += -DTRACY_NO_CALLSTACK
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_CALLSTACK
+}
+
+if $config.libtracy.no_callstack_inlines
+{
+  cxx.poptions += -DTRACY_NO_CALLSTACK_INLINES
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_CALLSTACK_INLINES
+}
+
+if $config.libtracy.only_localhost
+{
+  cxx.poptions += -DTRACY_ONLY_LOCALHOST
+  lib{tracy}: cxx.export.poptions += -DTRACY_ONLY_LOCALHOST
+}
+
+if $config.libtracy.no_broadcast
+{
+  cxx.poptions += -DTRACY_NO_BROADCAST
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_BROADCAST
+}
+
+if $config.libtracy.only_ipv4
+{
+  cxx.poptions += -DTRACY_ONLY_IPV4
+  lib{tracy}: cxx.export.poptions += -DTRACY_ONLY_IPV4
+}
+
+if $config.libtracy.no_code_transfer
+{
+  cxx.poptions += -DTRACY_NO_CODE_TRANSFER
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_CODE_TRANSFER
+}
+
+if $config.libtracy.no_context_switch
+{
+  cxx.poptions += -DTRACY_NO_CONTEXT_SWITCH
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_CONTEXT_SWITCH
+}
+
+if $config.libtracy.no_exit
+{
+  cxx.poptions += -DTRACY_NO_EXIT
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_EXIT
+}
+
+if $config.libtracy.no_sampling
+{
+  cxx.poptions += -DTRACY_NO_SAMPLING
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_SAMPLING
+}
+
+if $config.libtracy.no_verify
+{
+  cxx.poptions += -DTRACY_NO_VERIFY
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_VERIFY
+}
+
+if $config.libtracy.no_vsync_capture
+{
+  cxx.poptions += -DTRACY_NO_VSYNC_CAPTURE
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_VSYNC_CAPTURE
+}
+
+if $config.libtracy.no_frame_image
+{
+  cxx.poptions += -DTRACY_NO_FRAME_IMAGE
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_FRAME_IMAGE
+}
+
+if $config.libtracy.no_system_tracing
+{
+  cxx.poptions += -DTRACY_NO_SYSTEM_TRACING
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_SYSTEM_TRACING
+}
+
+if $config.libtracy.patchable_nopsleds
+{
+  cxx.poptions += -DTRACY_PATCHABLE_NOPSLEDS
+  lib{tracy}: cxx.export.poptions += -DTRACY_PATCHABLE_NOPSLEDS
+}
+
+if $config.libtracy.delayed_init
+{
+  cxx.poptions += -DTRACY_DELAYED_INIT
+  lib{tracy}: cxx.export.poptions += -DTRACY_DELAYED_INIT
+}
+
+if $config.libtracy.manual_lifetime
+{
+  cxx.poptions += -DTRACY_MANUAL_LIFETIME
+  lib{tracy}: cxx.export.poptions += -DTRACY_MANUAL_LIFETIME
+}
+
+if $config.libtracy.fibers
+{
+  cxx.poptions += -DTRACY_FIBERS
+  lib{tracy}: cxx.export.poptions += -DTRACY_FIBERS
+}
+
+if $config.libtracy.no_crash_handler
+{
+  cxx.poptions += -DTRACY_NO_CRASH_HANDLER
+  lib{tracy}: cxx.export.poptions += -DTRACY_NO_CRASH_HANDLER
+}
+
+if $config.libtracy.timer_fallback
+{
+  cxx.poptions += -DTRACY_TIMER_FALLBACK
+  lib{tracy}: cxx.export.poptions += -DTRACY_TIMER_FALLBACK
+}
+
+if $config.libtracy.symbol_offline_resolve
+{
+  cxx.poptions += -DTRACY_SYMBOL_OFFLINE_RESOLVE
+  lib{tracy}: cxx.export.poptions += -DTRACY_SYMBOL_OFFLINE_RESOLVE
+}
+
+if $config.libtracy.libbacktrace_elf_dynload_support
+{
+  cxx.poptions += -DTRACY_LIBBACKTRACE_ELF_DYNLOAD_SUPPORT
+  lib{tracy}: cxx.export.poptions += -DTRACY_LIBBACKTRACE_ELF_DYNLOAD_SUPPORT
+}
+
+if $config.libtracy.ignore_memory_faults
+{
+  cxx.poptions += -DTRACY_IGNORE_MEMORY_FAULTS
+  lib{tracy}: cxx.export.poptions += -DTRACY_IGNORE_MEMORY_FAULTS
+}
+
+if $config.libtracy.verbose
+{
+  cxx.poptions += -DTRACY_VERBOSE
+  lib{tracy}: cxx.export.poptions += -DTRACY_VERBOSE
+}
+
+objs{*}: cxx.poptions += -DTRACY_EXPORTS
+
+switch $cxx.target.class, $cxx.target.system
+{
+  case 'windows', 'mingw32'
+    sys_libs = -lws2_32 -ldbghelp
+  case 'windows'
+    sys_libs = ws2_32.lib dbghelp.lib advapi32.lib user32.lib
+  case 'bsd', 'freebsd'
+    sys_libs = -pthread -lexecinfo
+  default
+    sys_libs = -pthread -ldl
+}
+
+lib{tracy}: cxx.libs += $sys_libs
+
+# Export options.
+#
+lib{tracy}:
+{
+  cxx.export.poptions += "-I$out_pfx_inc" "-I$src_pfx_inc"
+  cxx.export.libs = $intf_libs $sys_libs
+}
+
+libs{tracy}: cxx.export.poptions += -DTRACY_IMPORTS
+
+# For pre-releases use the complete version to make sure they cannot
+# be used in place of another pre-release or the final version. See
+# the version module for details on the version.* variable values.
+#
+if $version.pre_release
+  lib{tracy}: bin.lib.version = "-$version.project_id"
+else
+  lib{tracy}: bin.lib.version = "-$version.major.$version.minor"
+
+# Don't install private headers.
+#
+hxx{*}: install = false

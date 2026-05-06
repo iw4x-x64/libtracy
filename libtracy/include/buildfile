@@ -1,0 +1,93 @@
+pub_hdrs    =                                 \
+  tracy/hxx{Tracy}                           \
+  tracy/hxx{TracyCUDA}                       \
+  tracy/hxx{TracyD3D11}                      \
+  tracy/hxx{TracyD3D12}                      \
+  tracy/hxx{TracyLua}                        \
+  tracy/hxx{TracyOpenCL}                     \
+  tracy/hxx{TracyOpenGL}                     \
+  tracy/hxx{TracyVulkan}                     \
+  tracy/h{TracyC}                            \
+  tracy/file{TracyMetal.hmm}@./tracy/        \
+  client/hxx{TracyArmCpuTable}                \
+  client/hxx{TracyCallstack}                  \
+  client/hxx{TracyCpuid}                      \
+  client/hxx{TracyDebug}                      \
+  client/hxx{TracyDxt1}                       \
+  client/hxx{TracyFastVector}                 \
+  client/hxx{TracyKCore}                      \
+  client/hxx{TracyLock}                       \
+  client/hxx{TracyProfiler}                   \
+  client/hxx{TracyRingBuffer}                 \
+  client/hxx{TracyScoped}                     \
+  client/hxx{TracyStringHelpers}              \
+  client/hxx{TracySysPower}                   \
+  client/hxx{TracySysTime}                    \
+  client/hxx{TracySysTrace}                   \
+  client/hxx{TracyThread}                     \
+  client/hxx{tracy_rpmalloc}                  \
+  client/h{TracyCallstack}                    \
+  client/h{tracy_SPSCQueue}                   \
+  client/h{tracy_concurrentqueue}             \
+  common/hxx{TracyAlign}                      \
+  common/hxx{TracyAlloc}                      \
+  common/hxx{TracyColor}                      \
+  common/hxx{TracyForceInline}                \
+  common/hxx{TracyMutex}                      \
+  common/hxx{TracyProtocol}                   \
+  common/hxx{TracyQueue}                      \
+  common/hxx{TracySocket}                     \
+  common/hxx{TracyStackFrames}                \
+  common/hxx{TracySystem}                     \
+  common/hxx{TracyVersion}                    \
+  common/hxx{TracyWinFamily}                  \
+  common/hxx{TracyYield}                      \
+  common/hxx{tracy_lz4}                       \
+  common/hxx{tracy_lz4hc}                     \
+  common/h{TracyApi}
+
+impl_files =                                  \
+  client/cxx{TracyAlloc}@./client/            \
+  client/cxx{TracyCallstack}@./client/        \
+  client/cxx{TracyDxt1}@./client/             \
+  client/cxx{TracyKCore}@./client/            \
+  client/cxx{TracyOverride}@./client/         \
+  client/cxx{TracyProfiler}@./client/         \
+  client/cxx{TracyRocprof}@./client/          \
+  client/cxx{TracySysPower}@./client/         \
+  client/cxx{TracySysTime}@./client/          \
+  client/cxx{TracySysTrace}@./client/         \
+  client/cxx{tracy_rpmalloc}@./client/        \
+  common/cxx{TracySocket}@./common/           \
+  common/cxx{TracyStackFrames}@./common/      \
+  common/cxx{TracySystem}@./common/           \
+  common/cxx{tracy_lz4}@./common/             \
+  common/cxx{tracy_lz4hc}@./common/           \
+  libbacktrace/cxx{alloc}@./libbacktrace/     \
+  libbacktrace/cxx{dwarf}@./libbacktrace/     \
+  libbacktrace/cxx{elf}@./libbacktrace/       \
+  libbacktrace/cxx{fileline}@./libbacktrace/  \
+  libbacktrace/cxx{macho}@./libbacktrace/     \
+  libbacktrace/cxx{mmapio}@./libbacktrace/    \
+  libbacktrace/cxx{posix}@./libbacktrace/     \
+  libbacktrace/cxx{sort}@./libbacktrace/      \
+  libbacktrace/cxx{state}@./libbacktrace/     \
+  libbacktrace/hxx{backtrace}@./libbacktrace/ \
+  libbacktrace/hxx{filenames}@./libbacktrace/ \
+  libbacktrace/hxx{internal}@./libbacktrace/  \
+  libbacktrace/h{config}@./libbacktrace/
+
+./: $pub_hdrs $impl_files
+
+# Install into /usr/include/ recreating subdirectories.
+#
+{hxx h}{*} tracy/file{TracyMetal.hmm}@./tracy/:
+{
+  install         = include/
+  install.subdirs = true
+}
+
+tracy/file{TracyMetal.hmm}@./tracy/: install = include/tracy/
+
+$impl_files: install = false
+$impl_files: dist = true

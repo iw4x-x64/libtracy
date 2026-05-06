@@ -1,0 +1,3 @@
+import libs = libtracy%lib{tracy}
+
+exe{driver}: cxx{driver} $libs

@@ -1,0 +1,42 @@
+cxx.internal.scope = current
+
+cxx.std = latest
+
+using cxx
+
+hxx{*}: extension = hpp
+h{*}:   extension = h
+cxx{*}: extension = cpp
+
+# The test target for cross-testing (running tests under Wine, etc).
+#
+test.target = $cxx.target
+
+# Configuration variables.
+#
+config [bool] config.libtracy.enable ?= true
+config [bool] config.libtracy.on_demand ?= false
+config [bool] config.libtracy.callstack ?= false
+config [bool] config.libtracy.no_callstack ?= false
+config [bool] config.libtracy.no_callstack_inlines ?= false
+config [bool] config.libtracy.only_localhost ?= false
+config [bool] config.libtracy.no_broadcast ?= false
+config [bool] config.libtracy.only_ipv4 ?= false
+config [bool] config.libtracy.no_code_transfer ?= false
+config [bool] config.libtracy.no_context_switch ?= false
+config [bool] config.libtracy.no_exit ?= false
+config [bool] config.libtracy.no_sampling ?= false
+config [bool] config.libtracy.no_verify ?= false
+config [bool] config.libtracy.no_vsync_capture ?= false
+config [bool] config.libtracy.no_frame_image ?= false
+config [bool] config.libtracy.no_system_tracing ?= false
+config [bool] config.libtracy.patchable_nopsleds ?= false
+config [bool] config.libtracy.delayed_init ?= false
+config [bool] config.libtracy.manual_lifetime ?= false
+config [bool] config.libtracy.fibers ?= false
+config [bool] config.libtracy.no_crash_handler ?= false
+config [bool] config.libtracy.timer_fallback ?= false
+config [bool] config.libtracy.symbol_offline_resolve ?= false
+config [bool] config.libtracy.libbacktrace_elf_dynload_support ?= false
+config [bool] config.libtracy.ignore_memory_faults ?= false
+config [bool] config.libtracy.verbose ?= false

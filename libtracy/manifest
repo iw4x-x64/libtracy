@@ -1,0 +1,13 @@
+: 1
+name: libtracy
+version: 0.13.1
+language: c++
+project: tracy
+summary: Real-time profiling C++ client library
+license: BSD-3-Clause ; BSD 3-Clause License.
+description-file: README.md
+url: https://github.com/wolfpld/tracy
+email: wroy@proton.me
+#build-error-email: wroy@proton.me
+depends: * build2 >= 0.18.0
+depends: * bpkg >= 0.18.0
