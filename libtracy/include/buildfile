@@ -1,14 +1,14 @@
-pub_hdrs    =                                 \
-  tracy/hxx{Tracy}                           \
-  tracy/hxx{TracyCUDA}                       \
-  tracy/hxx{TracyD3D11}                      \
-  tracy/hxx{TracyD3D12}                      \
-  tracy/hxx{TracyLua}                        \
-  tracy/hxx{TracyOpenCL}                     \
-  tracy/hxx{TracyOpenGL}                     \
-  tracy/hxx{TracyVulkan}                     \
-  tracy/h{TracyC}                            \
-  tracy/file{TracyMetal.hmm}@./tracy/        \
+pub_hdrs =                                    \
+  tracy/hxx{Tracy}                            \
+  tracy/hxx{TracyCUDA}                        \
+  tracy/hxx{TracyD3D11}                       \
+  tracy/hxx{TracyD3D12}                       \
+  tracy/hxx{TracyLua}                         \
+  tracy/hxx{TracyOpenCL}                      \
+  tracy/hxx{TracyOpenGL}                      \
+  tracy/hxx{TracyVulkan}                      \
+  tracy/h{TracyC}                             \
+  tracy/file{TracyMetal.hmm}@./tracy/         \
   client/hxx{TracyArmCpuTable}                \
   client/hxx{TracyCallstack}                  \
   client/hxx{TracyCpuid}                      \
